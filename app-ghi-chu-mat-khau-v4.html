@@ -1,0 +1,2159 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ghi chú</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef1f5;
+        --bg-grad: #e3e8ef;
+        --panel: #ffffff;
+        --panel-2: #f5f7fa;
+        --ink: #131720;
+        --muted: #5b6675;
+        --faint: #8a94a3;
+        --line: #d9dfe8;
+        --accent: #96690d;
+        --accent-strong: #7c5607;
+        --accent-soft: #f7ecd2;
+        --accent-ink: #ffffff;
+        --danger: #b3261e;
+        --danger-soft: #fbe9e7;
+        --ok: #177245;
+        --ok-soft: #e2f3e9;
+        --shadow: 0 18px 50px rgba(19, 23, 32, 0.14);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0d12;
+          --bg-grad: #0d1119;
+          --panel: #131926;
+          --panel-2: #0f141f;
+          --ink: #e9edf3;
+          --muted: #9aa6b8;
+          --faint: #67738a;
+          --line: #263042;
+          --accent: #e0aa3e;
+          --accent-strong: #f0bc55;
+          --accent-soft: #2b2110;
+          --accent-ink: #171106;
+          --danger: #ff8a80;
+          --danger-soft: #331714;
+          --ok: #5fd69a;
+          --ok-soft: #0f2b1e;
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-grad) 100%);
+        background-attachment: fixed;
+        color: var(--ink);
+        min-height: 100vh;
+      }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      button { font: inherit; cursor: pointer; }
+      input, select, textarea { font: inherit; color: var(--ink); }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+      /* ---------- Buttons & fields ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+        border-radius: 12px; padding: 9px 16px; font-weight: 600; font-size: 0.95rem;
+        min-height: 44px; transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+      .btn.ghost { background: transparent; }
+      .btn.danger { color: var(--danger); border-color: var(--line); }
+      .btn.danger:hover { background: var(--danger-soft); }
+      .btn.small { min-height: 38px; padding: 6px 12px; font-size: 0.88rem; border-radius: 10px; }
+      .btn.block { width: 100%; }
+      .btn svg { width: 18px; height: 18px; flex: none; }
+      .btn[disabled] { opacity: 0.55; cursor: wait; }
+
+      .icon-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; min-height: 40px; border-radius: 10px;
+        border: 1px solid transparent; background: transparent; color: var(--muted);
+      }
+      .icon-btn:hover { background: var(--panel-2); color: var(--ink); border-color: var(--line); }
+      .icon-btn svg { width: 19px; height: 19px; }
+      .icon-btn.active { color: var(--accent); }
+
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+      .field .hint { font-size: 0.8rem; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+      .input, select.input, textarea.input {
+        width: 100%; border: 1px solid var(--line); background: var(--panel-2);
+        border-radius: 12px; padding: 11px 13px; font-size: 1rem; min-height: 46px;
+      }
+      textarea.input { min-height: 76px; resize: vertical; line-height: 1.5; }
+      .input::placeholder { color: var(--faint); }
+      .input-wrap { position: relative; }
+      .input-wrap .input { padding-right: 52px; }
+      .input-wrap .icon-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
+      .error-text { color: var(--danger); font-size: 0.87rem; margin-top: 8px; min-height: 1.1em; line-height: 1.4; }
+
+      .strength { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+      .strength .bars { display: flex; gap: 4px; flex: 1; }
+      .strength .bar { height: 6px; flex: 1; border-radius: 3px; background: var(--line); }
+      .strength .bar.on-1 { background: #d9534f; }
+      .strength .bar.on-2 { background: #e08a3c; }
+      .strength .bar.on-3 { background: #d9b23c; }
+      .strength .bar.on-4 { background: var(--ok); }
+      .strength span { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
+      /* ---------- Lock screen ---------- */
+      .lock-wrap { max-width: 460px; margin: 0 auto; padding: 40px 18px 48px; }
+      .lock-card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+        box-shadow: var(--shadow); padding: 30px 26px 26px;
+      }
+      .lock-badge {
+        width: 68px; height: 68px; border-radius: 20px; margin: 0 auto 16px;
+        background: var(--accent-soft); color: var(--accent);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .lock-badge svg { width: 34px; height: 34px; }
+      .lock-card h1 { font-size: 1.45rem; margin: 0 0 8px; text-align: center; font-weight: 800; letter-spacing: -0.01em; }
+      .lock-card .sub { text-align: center; color: var(--muted); font-size: 0.93rem; line-height: 1.55; margin: 0 0 22px; }
+      .warn-box {
+        background: var(--danger-soft); border-radius: 12px; padding: 12px 14px;
+        font-size: 0.86rem; line-height: 1.55; color: var(--ink); margin-bottom: 18px;
+      }
+      .warn-box strong { color: var(--danger); }
+      .spec-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+      .spec-list li { display: flex; gap: 10px; font-size: 0.86rem; color: var(--muted); line-height: 1.5; padding: 5px 0; align-items: flex-start; }
+      .spec-list svg { width: 17px; height: 17px; flex: none; margin-top: 2px; color: var(--accent); }
+      .lock-foot { text-align: center; color: var(--faint); font-size: 0.8rem; margin-top: 18px; line-height: 1.5; }
+
+      /* ---------- App shell ---------- */
+      .app-wrap { max-width: 1060px; margin: 0 auto; padding: 22px 18px 60px; }
+      .toolbar {
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .status-chip {
+        display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600;
+        background: var(--ok-soft); color: var(--ok); border-radius: 999px; padding: 8px 14px; min-height: 38px;
+      }
+      .status-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+      .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hero-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+      .hero-row h1 { font-size: 1.65rem; margin: 0 0 4px; font-weight: 800; letter-spacing: -0.01em; }
+      .hero-row p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+      .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+      .search-box { flex: 1 1 260px; position: relative; }
+      .search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 19px; height: 19px; color: var(--faint); pointer-events: none; }
+      .search-box .input { padding-left: 42px; background: var(--panel); }
+      .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+        border-radius: 999px; padding: 8px 15px; font-size: 0.88rem; font-weight: 600; min-height: 40px;
+        display: inline-flex; align-items: center; gap: 7px;
+      }
+      .chip .count { font-size: 0.78rem; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+      .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .chip.active .count { background: transparent; border-color: currentColor; }
+
+      /* ---------- Note cards ---------- */
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 17px 17px 13px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .card.pinned { border-color: var(--accent); }
+      .card-top { display: flex; gap: 12px; align-items: flex-start; }
+      .cat-icon {
+        width: 44px; height: 44px; border-radius: 13px; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--accent-soft); color: var(--accent);
+      }
+      .cat-icon svg { width: 22px; height: 22px; }
+      .card-title { font-weight: 700; font-size: 1.03rem; line-height: 1.35; word-break: break-word; }
+      .card-cat { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+      .pin-flag { color: var(--accent); display: inline-flex; }
+      .pin-flag svg { width: 16px; height: 16px; }
+      .card-actions { margin-left: auto; display: flex; gap: 2px; flex: none; }
+      .kv { font-size: 0.9rem; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+      .kv .k { color: var(--faint); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; flex: none; padding-top: 1px; }
+      .kv .v { word-break: break-all; line-height: 1.45; }
+      .pw-row {
+        display: flex; align-items: center; gap: 4px; background: var(--panel-2);
+        border: 1px solid var(--line); border-radius: 12px; padding: 5px 6px 5px 13px;
+      }
+      .pw-value { flex: 1; font-size: 0.98rem; letter-spacing: 0.02em; word-break: break-all; min-height: 24px; display: flex; align-items: center; }
+      .card-note { font-size: 0.88rem; color: var(--muted); line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+      .card-meta { font-size: 0.76rem; color: var(--faint); border-top: 1px solid var(--line); padding-top: 9px; margin-top: auto; }
+
+      .empty {
+        border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 44px 22px;
+        text-align: center; color: var(--muted);
+      }
+      .empty svg { width: 40px; height: 40px; color: var(--faint); margin-bottom: 10px; }
+      .empty h2 { color: var(--ink); font-size: 1.1rem; margin: 0 0 6px; }
+      .empty p { margin: 0 0 18px; font-size: 0.92rem; line-height: 1.55; }
+
+      .backup-bar {
+        margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      }
+      .backup-bar .txt { font-size: 0.88rem; color: var(--muted); line-height: 1.55; max-width: 560px; }
+      .backup-bar .txt strong { color: var(--ink); }
+      .backup-bar .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+      /* ---------- Modal ---------- */
+      .overlay {
+        position: fixed; inset: 0; background: rgba(5, 8, 12, 0.55); z-index: 40;
+        display: none; align-items: flex-end; justify-content: center; padding: 0;
+      }
+      .overlay.open { display: flex; }
+      .sheet {
+        background: var(--panel); width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+        border-radius: 22px 22px 0 0; padding: 22px 20px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        border: 1px solid var(--line); border-bottom: none;
+      }
+      @media (min-width: 640px) {
+        .overlay { align-items: center; padding: 20px; }
+        .sheet { border-radius: 22px; border-bottom: 1px solid var(--line); }
+      }
+      .sheet h2 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 800; }
+      .sheet .sheet-sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 18px; line-height: 1.5; }
+      .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+      .form-grid .full { grid-column: 1 / -1; }
+      @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+      .sheet-actions { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+      .sheet-actions .btn { flex: 1; }
+      .gen-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; margin-top: 8px; }
+      .gen-box .gen-out { font-size: 0.92rem; word-break: break-all; min-height: 24px; margin-bottom: 10px; }
+      .gen-opts { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+      .toggle-chip {
+        border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px;
+        padding: 6px 13px; font-size: 0.84rem; font-weight: 600; min-height: 38px;
+      }
+      .toggle-chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+      .gen-opts input[type="range"] { flex: 1 1 110px; accent-color: var(--accent); min-height: 38px; }
+      .gen-len { font-size: 0.84rem; color: var(--muted); white-space: nowrap; }
+
+      /* ---------- Notes (outer layer) ---------- */
+      .notes-wrap { max-width: 1060px; margin: 0 auto; padding: 22px 18px 60px; }
+      .notes-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+      .notes-head h1 { font-size: 1.65rem; margin: 0 0 4px; font-weight: 800; letter-spacing: -0.01em; }
+      .notes-head p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+      .notes-head-actions { display: flex; gap: 8px; align-items: center; }
+      .notes-gear { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; width: 44px; height: 44px; min-height: 44px; }
+      .note-card { cursor: pointer; }
+      .note-preview {
+        font-size: 0.92rem; color: var(--muted); line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+        display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .note-cat {
+        display: inline-flex; align-items: center; font-size: 0.76rem; font-weight: 600; color: var(--muted);
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+      }
+      .notes-foot { color: var(--faint); font-size: 0.82rem; margin-top: 22px; line-height: 1.5; }
+      .settings-section { margin-top: 18px; }
+      .settings-section h3 { font-size: 0.98rem; margin: 0 0 6px; font-weight: 700; }
+      .settings-section p { color: var(--muted); font-size: 0.87rem; line-height: 1.55; margin: 0 0 10px; }
+
+      /* ---------- Toast ---------- */
+      .toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(20px);
+        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px;
+        font-size: 0.9rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 60; max-width: calc(100vw - 32px); text-align: center; box-shadow: var(--shadow);
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      /* ---------- Cloud sync ---------- */
+      .cloud-card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+        box-shadow: var(--shadow); padding: 22px 26px; margin-top: 16px;
+      }
+      .cloud-card h2 { font-size: 1.08rem; margin: 0 0 4px; font-weight: 800; }
+      .cloud-card .sub { color: var(--muted); font-size: 0.88rem; line-height: 1.55; margin: 0 0 16px; }
+      .cloud-status { font-size: 0.87rem; line-height: 1.5; border-radius: 12px; padding: 10px 13px; margin-bottom: 14px; background: var(--panel-2); border: 1px solid var(--line); }
+      .cloud-status.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; font-weight: 600; }
+      .cloud-status.err { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+      .sync-banner {
+        background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius);
+        padding: 14px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px;
+        align-items: center; justify-content: space-between; font-size: 0.9rem; line-height: 1.5;
+      }
+      .sql-box {
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px;
+        padding: 13px; font-size: 0.76rem; line-height: 1.55; overflow-x: auto; white-space: pre;
+        max-height: 320px; overflow-y: auto; margin-bottom: 12px;
+      }
+      details.cfg-details { margin-top: 4px; }
+      details.cfg-details summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--muted); padding: 6px 0; }
+      .hidden { display: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= NOTES (outer layer) ================= -->
+    <div id="notesView" class="notes-wrap">
+      <div class="notes-head">
+        <div>
+          <h1>Ghi chú</h1>
+          <p id="notesMeta">0 ghi chú</p>
+        </div>
+        <div class="notes-head-actions">
+          <button class="btn primary" id="noteAddBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Ghi chú mới
+          </button>
+          <button class="icon-btn notes-gear" id="settingsBtn" type="button" aria-label="Cài đặt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input class="input" type="search" id="notesSearchInput" placeholder="Tìm ghi chú..." aria-label="Tìm ghi chú" />
+        </div>
+      </div>
+      <div class="chips" id="noteChipRow" role="group" aria-label="Lọc theo chủ đề"></div>
+
+      <div id="notesListArea"></div>
+
+      <p class="notes-foot" id="notesSyncHint">Ghi chú đang lưu trên máy này.</p>
+    </div>
+
+    <!-- ================= SETTINGS ================= -->
+    <div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="settingsTitle">Cài đặt</h2>
+            <p class="sheet-sub">Đồng bộ và tùy chọn cho app ghi chú.</p>
+          </div>
+          <button class="icon-btn" type="button" data-close="settingsOverlay" aria-label="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div id="settingsCloudSlot"></div>
+        <div class="settings-section">
+          <h3>Đồng bộ ghi chú</h3>
+          <div class="cloud-status" id="notesSyncStatus">Ghi chú đang lưu trên máy này.</div>
+          <p>Khi đã đăng nhập tài khoản đồng bộ ở trên, ghi chú sẽ tự tải về khi mở app và tự đẩy lên sau mỗi thay đổi. Chưa đăng nhập thì ghi chú vẫn dùng bình thường, chỉ lưu trên máy này.</p>
+          <p>Lần đầu bật đồng bộ ghi chú, cần chạy 1 đoạn SQL tạo bảng riêng cho ghi chú trên máy chủ đồng bộ.</p>
+          <button type="button" class="btn small" data-open-notes-sql>Xem SQL tạo bảng ghi chú</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= NOTE EDITOR ================= -->
+    <div class="overlay" id="noteEditorOverlay" role="dialog" aria-modal="true" aria-labelledby="noteEditorTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="noteEditorTitle">Ghi chú mới</h2>
+            <p class="sheet-sub">Ghi chú được lưu ngay khi bạn bấm Lưu.</p>
+          </div>
+          <button class="icon-btn" type="button" data-close="noteEditorOverlay" aria-label="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <form id="noteEditorForm" autocomplete="off">
+          <input type="hidden" id="nId" />
+          <div class="field">
+            <label for="nTitle">Tiêu đề</label>
+            <input class="input" id="nTitle" placeholder="Ví dụ: Danh sách đi chợ, Ý tưởng cuối tuần..." />
+          </div>
+          <div class="field">
+            <label for="nCategory">Chủ đề</label>
+            <select class="input" id="nCategory"></select>
+          </div>
+          <div class="field">
+            <label for="nBody">Nội dung</label>
+            <textarea class="input" id="nBody" rows="7" placeholder="Viết ghi chú của bạn..."></textarea>
+          </div>
+          <div class="gen-opts" style="margin-bottom:14px;">
+            <button type="button" class="toggle-chip" id="nPinned" aria-pressed="false">Ghim lên đầu danh sách</button>
+            <button type="button" class="btn small danger hidden" id="nDeleteBtn">Xóa ghi chú này</button>
+          </div>
+          <p class="error-text" id="noteEditorError" role="alert"></p>
+          <div class="sheet-actions">
+            <button type="button" class="btn" data-close="noteEditorOverlay">Hủy</button>
+            <button type="submit" class="btn primary">Lưu ghi chú</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= NOTES SQL MODAL ================= -->
+    <div class="overlay" id="notesSqlOverlay" role="dialog" aria-modal="true" aria-labelledby="notesSqlTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="notesSqlTitle">SQL tạo bảng ghi chú</h2>
+            <p class="sheet-sub">Chạy 1 lần trong trang quản trị của máy chủ đồng bộ: mở SQL Editor, tạo query mới, dán đoạn dưới rồi bấm Run. Bảng tách riêng, mỗi tài khoản chỉ thấy ghi chú của mình.</p>
+          </div>
+          <button class="icon-btn" type="button" data-close="notesSqlOverlay" aria-label="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <pre class="sql-box mono" id="notesSqlText">create table if not exists public.app_notes (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  title text not null default '',
+  content text not null default '',
+  category text not null default 'Khác',
+  pinned boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.app_notes enable row level security;
+
+drop policy if exists "notes_select_own" on public.app_notes;
+create policy "notes_select_own" on public.app_notes
+  for select using (auth.uid() = user_id);
+
+drop policy if exists "notes_insert_own" on public.app_notes;
+create policy "notes_insert_own" on public.app_notes
+  for insert with check (auth.uid() = user_id);
+
+drop policy if exists "notes_update_own" on public.app_notes;
+create policy "notes_update_own" on public.app_notes
+  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "notes_delete_own" on public.app_notes;
+create policy "notes_delete_own" on public.app_notes
+  for delete using (auth.uid() = user_id);
+
+grant select, insert, update, delete on public.app_notes to authenticated;
+revoke all on public.app_notes from anon;</pre>
+        <div class="sheet-actions">
+          <button type="button" class="btn" data-close="notesSqlOverlay">Đóng</button>
+          <button type="button" class="btn primary" id="copyNotesSqlBtn">Sao chép SQL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LOCK SCREEN ================= -->
+    <div id="lockScreen" class="lock-wrap hidden">
+      <div class="lock-card">
+        <button class="btn small ghost" id="backToNotesBtn" type="button" style="margin-bottom:14px;">← Quay lại ghi chú</button>
+        <div class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+        </div>
+
+        <!-- Setup: first run -->
+        <div id="setupView">
+          <h1>Tạo két mật khẩu của bạn</h1>
+          <p class="sub">Đặt một mật khẩu chính. Mọi ghi chú sẽ được mã hóa bằng chính mật khẩu này, ngay trên máy của bạn.</p>
+          <div class="warn-box"><strong>Quan trọng:</strong> nếu quên mật khẩu chính, toàn bộ ghi chú sẽ mất vĩnh viễn. Không có cách khôi phục hay đặt lại mật khẩu chính, kể cả khi đã đồng bộ lên mây, vì máy chủ chỉ giữ bản đã mã hóa.</div>
+          <form id="setupForm" autocomplete="off">
+            <div class="field">
+              <label for="setupPw">Mật khẩu chính</label>
+              <div class="input-wrap">
+                <input class="input mono" type="password" id="setupPw" autocomplete="new-password" placeholder="Tối thiểu 10 ký tự" />
+                <button type="button" class="icon-btn" data-eye="setupPw" aria-label="Hiện hoặc ẩn mật khẩu"></button>
+              </div>
+              <div class="strength" aria-hidden="true"><div class="bars"><div class="bar" id="sb1"></div><div class="bar" id="sb2"></div><div class="bar" id="sb3"></div><div class="bar" id="sb4"></div></div><span id="strengthLabel">Độ mạnh</span></div>
+              <p class="hint">Nên dùng một cụm từ dài chỉ mình bạn nhớ, ví dụ gộp 3-4 từ không liên quan kèm số và ký tự đặc biệt.</p>
+            </div>
+            <div class="field">
+              <label for="setupPw2">Nhập lại mật khẩu chính</label>
+              <div class="input-wrap">
+                <input class="input mono" type="password" id="setupPw2" autocomplete="new-password" placeholder="Nhập lại giống hệt ở trên" />
+                <button type="button" class="icon-btn" data-eye="setupPw2" aria-label="Hiện hoặc ẩn mật khẩu"></button>
+              </div>
+            </div>
+            <p class="error-text" id="setupError" role="alert"></p>
+            <button type="submit" class="btn primary block" id="setupBtn">Tạo két và bắt đầu</button>
+          </form>
+        </div>
+
+        <!-- Unlock -->
+        <div id="unlockView" class="hidden">
+          <h1>Két đang khóa</h1>
+          <p class="sub">Nhập mật khẩu chính để mở két. Dữ liệu vẫn nằm nguyên trên máy này, chỉ đang bị mã hóa.</p>
+          <form id="unlockForm" autocomplete="off">
+            <div class="field">
+              <label for="unlockPw">Mật khẩu chính</label>
+              <div class="input-wrap">
+                <input class="input mono" type="password" id="unlockPw" autocomplete="current-password" placeholder="Nhập mật khẩu chính" />
+                <button type="button" class="icon-btn" data-eye="unlockPw" aria-label="Hiện hoặc ẩn mật khẩu"></button>
+              </div>
+            </div>
+            <p class="error-text" id="unlockError" role="alert"></p>
+            <button type="submit" class="btn primary block" id="unlockBtn">Mở khóa</button>
+          </form>
+          <ul class="spec-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Quên mật khẩu chính thì không mở lại được két. Đây là cái giá của việc không ai khác, kể cả nhà phát triển, chạm được vào dữ liệu của bạn.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Có file backup đã mã hóa? Dùng nút Nhập backup sau khi mở một két bất kỳ, hoặc xóa dữ liệu trang này rồi nhập lại từ đầu.</span></li>
+          </ul>
+        </div>
+
+        <ul class="spec-list" id="specList">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg><span>Mã hóa AES-256-GCM, khóa suy ra từ mật khẩu chính bằng PBKDF2 (310.000 vòng, SHA-256) qua Web Crypto của trình duyệt.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span>Đồng bộ tùy chọn qua Supabase (dùng chung project tachi-farm): chỉ bản đã mã hóa được đẩy lên mây, máy chủ không bao giờ thấy mật khẩu thật hay mật khẩu chính. Không bật đồng bộ thì két chỉ nằm trên thiết bị này.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg><span>Tự khóa sau 5 phút không thao tác. Mật khẩu vừa sao chép sẽ tự xóa khỏi clipboard sau 30 giây.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Xuất file backup bất cứ lúc nào. File backup cũng đã mã hóa, chỉ mở được bằng mật khẩu chính.</span></li>
+        </ul>
+      </div>
+      <div class="cloud-card" id="cloudCardLock">
+        <h2>Đồng bộ</h2>
+        <p class="sub">Đăng nhập tài khoản đồng bộ để dữ liệu theo bạn sang máy khác. Nội dung được xử lý an toàn ngay trên máy này trước khi đồng bộ.</p>
+        <div class="cloud-status" id="cloudStatusLock">Chưa đăng nhập.</div>
+        <form id="cloudAuthForm" autocomplete="off">
+          <div class="field">
+            <label for="cloudEmail">Email</label>
+            <input class="input" type="email" id="cloudEmail" autocomplete="username" placeholder="Email dùng cho đồng bộ" />
+          </div>
+          <div class="field">
+            <label for="cloudPw">Mã đăng nhập</label>
+            <div class="input-wrap">
+              <input class="input mono" type="password" id="cloudPw" autocomplete="current-password" placeholder="Mã đăng nhập tài khoản đồng bộ" />
+              <button type="button" class="icon-btn" data-eye="cloudPw" aria-label="Hiện hoặc ẩn mã đăng nhập"></button>
+            </div>
+            <p class="hint">Dùng tài khoản đồng bộ của bạn, có thể dùng chung với các app khác của bạn.</p>
+          </div>
+          <details class="cfg-details">
+            <summary>Cấu hình máy chủ (nhập 1 lần trên mỗi máy)</summary>
+            <div class="field" style="margin-top:10px;">
+              <label for="cloudUrl">Địa chỉ máy chủ</label>
+              <input class="input mono" id="cloudUrl" />
+            </div>
+            <div class="field">
+              <label for="cloudKey">Khóa kết nối</label>
+              <textarea class="input mono" id="cloudKey" rows="3" placeholder="Dán khóa kết nối của máy chủ đồng bộ"></textarea>
+              <p class="hint">Khóa kết nối công khai của máy chủ đồng bộ, lấy trong trang quản trị máy chủ, mục Settings rồi API. Khóa này an toàn khi nằm trong trang web.</p>
+            </div>
+            <button type="button" class="btn small" id="cloudSaveCfg">Lưu cấu hình</button>
+          </details>
+          <p class="error-text" id="cloudError" role="alert"></p>
+          <div class="sheet-actions" style="margin-top:10px;">
+            <button type="submit" class="btn primary" id="cloudSignInBtn">Đăng nhập</button>
+            <button type="button" class="btn" id="cloudSignUpBtn">Đăng ký mới</button>
+          </div>
+          <div class="sheet-actions hidden" id="cloudSignedActions" style="margin-top:10px;">
+            <button type="button" class="btn primary hidden" id="cloudDownloadBtn">Tải dữ liệu về máy này</button>
+            <button type="button" class="btn" id="cloudSignOutBtn">Đăng xuất</button>
+          </div>
+        </form>
+      </div>
+      <p class="lock-foot">App chỉ lưu mật khẩu và thông tin đăng nhập.<br />Không lưu cụm từ khôi phục (seed phrase) của ví crypto trong bất kỳ app nào.</p>
+    </div>
+
+    <!-- ================= APP ================= -->
+    <div id="appView" class="app-wrap hidden">
+      <div class="toolbar">
+        <span class="status-chip"><span class="dot"></span>Két đang mở · tự khóa sau 5 phút không thao tác</span>
+        <div class="toolbar-actions">
+          <button class="btn small" id="backToNotesBtn2" type="button">← Ghi chú</button>
+          <button class="btn small" id="changePwBtn" type="button">Đổi mật khẩu chính</button>
+          <button class="btn small primary" id="lockBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Khóa két
+          </button>
+        </div>
+      </div>
+
+      <div class="sync-banner hidden" id="syncBanner">
+        <span id="syncBannerText">Bản trên đám mây mới hơn bản trên máy này.</span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn small primary" type="button" id="syncBannerPull">Tải bản trên mây về</button>
+          <button class="btn small" type="button" id="syncBannerDismiss">Để sau</button>
+        </span>
+      </div>
+
+      <div class="hero-row">
+        <div>
+          <h1>Ghi chú mật khẩu</h1>
+          <p id="vaultMeta">0 mục · mọi thay đổi được mã hóa ngay khi lưu</p>
+        </div>
+        <button class="btn primary" id="addBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Thêm mục mới
+        </button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input class="input" type="search" id="searchInput" placeholder="Tìm theo tên, tài khoản, trang web..." aria-label="Tìm ghi chú" />
+        </div>
+      </div>
+      <div class="chips" id="chipRow" role="group" aria-label="Lọc theo nhóm"></div>
+
+      <div id="listArea"></div>
+
+      <div class="backup-bar">
+        <div class="txt" style="max-width:100%;">
+          <strong>Đồng bộ đám mây (Supabase, project tachi-farm):</strong>
+          <div class="cloud-status" id="cloudStatusApp" style="margin:10px 0;">Chưa đăng nhập tài khoản mây. Đăng nhập ở màn hình khóa để bật đồng bộ.</div>
+          <span>Mỗi thay đổi được mã hóa trên máy rồi tự đẩy lên mây. Máy chủ chỉ giữ bản mã hóa, không đọc được mật khẩu của bạn.</span>
+        </div>
+        <div class="acts">
+          <button class="btn small" id="cloudSyncNowBtn" type="button">Đồng bộ ngay</button>
+          <button class="btn small" id="cloudPushBtn" type="button">Đẩy bản máy này lên mây</button>
+          <button class="btn small" id="cloudPullBtn" type="button">Tải bản trên mây về</button>
+          <button class="btn small" id="cloudSignOutBtn2" type="button">Đăng xuất mây</button>
+        </div>
+      </div>
+
+      <div class="backup-bar">
+        <p class="txt"><strong>Sao lưu két:</strong> ngoài đồng bộ mây, hãy xuất file backup đã mã hóa và cất ở nơi tách khỏi máy (USB, ổ cứng riêng). Nếu máy bị mã hóa tống tiền (ransomware) hoặc mất tài khoản mây, file backup này là đường khôi phục cuối cùng.</p>
+        <div class="acts">
+          <button class="btn small" id="exportBtn" type="button">Xuất file backup</button>
+          <button class="btn small" id="importBtn" type="button">Nhập file backup</button>
+          <button class="btn small" type="button" data-open-sql>SQL tạo bảng két</button>
+          <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+
+      <div class="backup-bar">
+        <p class="txt"><strong>Mã mở nhanh:</strong> đây là mã bạn gõ vào ô tìm kiếm ở trang ghi chú để mở mục này. Đổi mã khi cần, mã chỉ lưu trên máy này.</p>
+        <div class="acts">
+          <input class="input" id="unlockCodeInput" placeholder="Nhập mã mới" style="max-width:190px;" autocomplete="off" />
+          <button class="btn small" id="saveCodeBtn" type="button">Lưu mã mới</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= EDITOR MODAL ================= -->
+    <div class="overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="editorTitle">Thêm mục mới</h2>
+            <p class="sheet-sub">Mục sẽ được mã hóa ngay khi bạn bấm Lưu.</p>
+          </div>
+          <button class="icon-btn" type="button" data-close="editorOverlay" aria-label="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <form id="editorForm" autocomplete="off">
+          <input type="hidden" id="fId" />
+          <div class="form-grid">
+            <div class="field full">
+              <label for="fTitle">Tên mục *</label>
+              <input class="input" id="fTitle" placeholder="Ví dụ: Vietcombank, Gmail chính, Binance" />
+            </div>
+            <div class="field">
+              <label for="fCategory">Nhóm</label>
+              <select class="input" id="fCategory"></select>
+            </div>
+            <div class="field">
+              <label for="fUsername">Tài khoản / tên đăng nhập</label>
+              <input class="input" id="fUsername" placeholder="Số tài khoản, email, tên user..." />
+            </div>
+            <div class="field full">
+              <label for="fPassword">Mật khẩu *</label>
+              <div class="input-wrap">
+                <input class="input mono" type="password" id="fPassword" autocomplete="new-password" placeholder="Mật khẩu của mục này" />
+                <button type="button" class="icon-btn" data-eye="fPassword" aria-label="Hiện hoặc ẩn mật khẩu"></button>
+              </div>
+              <div class="strength" aria-hidden="true"><div class="bars"><div class="bar" id="pb1"></div><div class="bar" id="pb2"></div><div class="bar" id="pb3"></div><div class="bar" id="pb4"></div></div><span id="pwStrengthLabel">Độ mạnh</span></div>
+              <div class="gen-box">
+                <div class="gen-out mono" id="genOut">Bấm Tạo mật khẩu ngẫu nhiên để sinh mật khẩu mạnh.</div>
+                <div class="gen-opts">
+                  <button type="button" class="btn small" id="genBtn">Tạo mật khẩu ngẫu nhiên</button>
+                  <input type="range" id="genLen" min="10" max="40" value="18" aria-label="Độ dài mật khẩu" />
+                  <span class="gen-len"><span id="genLenVal">18</span> ký tự</span>
+                  <button type="button" class="toggle-chip" id="genSymbols" aria-pressed="true">Ký tự đặc biệt</button>
+                  <button type="button" class="btn small ghost hidden" id="genUse">Dùng mật khẩu này</button>
+                </div>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="fUrl">Trang web / ứng dụng</label>
+              <input class="input" id="fUrl" placeholder="Ví dụ: vietcombank.com.vn" inputmode="url" />
+            </div>
+            <div class="field full">
+              <label for="fNote">Ghi chú thêm</label>
+              <textarea class="input" id="fNote" placeholder="Mã PIN thẻ, câu hỏi bảo mật, hạn mức... (trừ cụm từ khôi phục ví)"></textarea>
+            </div>
+          </div>
+          <div class="gen-opts" style="margin-bottom:14px;">
+            <button type="button" class="toggle-chip" id="fPinned" aria-pressed="false">Ghim lên đầu danh sách</button>
+          </div>
+          <p class="error-text" id="editorError" role="alert"></p>
+          <div class="sheet-actions">
+            <button type="button" class="btn" data-close="editorOverlay">Hủy</button>
+            <button type="submit" class="btn primary">Lưu vào két</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= CHANGE PASSWORD MODAL ================= -->
+    <div class="overlay" id="changePwOverlay" role="dialog" aria-modal="true" aria-labelledby="changePwTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="changePwTitle">Đổi mật khẩu chính</h2>
+            <p class="sheet-sub">Toàn bộ két sẽ được mã hóa lại bằng mật khẩu mới. File backup cũ vẫn mở bằng mật khẩu cũ.</p>
+          </div>
+          <button class="icon-btn" type="button" data-close="changePwOverlay" aria-label="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <form id="changePwForm" autocomplete="off">
+          <div class="field">
+            <label for="cpCurrent">Mật khẩu chính hiện tại</label>
+            <input class="input mono" type="password" id="cpCurrent" autocomplete="current-password" />
+          </div>
+          <div class="field">
+            <label for="cpNew">Mật khẩu chính mới</label>
+            <input class="input mono" type="password" id="cpNew" autocomplete="new-password" placeholder="Tối thiểu 10 ký tự" />
+          </div>
+          <div class="field">
+            <label for="cpNew2">Nhập lại mật khẩu mới</label>
+            <input class="input mono" type="password" id="cpNew2" autocomplete="new-password" />
+          </div>
+          <p class="error-text" id="changePwError" role="alert"></p>
+          <div class="sheet-actions">
+            <button type="button" class="btn" data-close="changePwOverlay">Hủy</button>
+            <button type="submit" class="btn primary">Đổi mật khẩu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= CONFIRM MODAL ================= -->
+    <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="sheet">
+        <h2 id="confirmTitle">Xác nhận</h2>
+        <p class="sheet-sub" id="confirmText"></p>
+        <div class="sheet-actions">
+          <button type="button" class="btn" data-close="confirmOverlay">Hủy</button>
+          <button type="button" class="btn danger" id="confirmYes" style="color:var(--danger);">Đồng ý</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SQL MODAL ================= -->
+    <div class="overlay" id="sqlOverlay" role="dialog" aria-modal="true" aria-labelledby="sqlTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="sqlTitle">SQL tạo bảng két trên tachi-farm</h2>
+            <p class="sheet-sub">Chạy 1 lần trong Supabase Dashboard của project tachi-farm: SQL Editor, New query, dán đoạn dưới, bấm Run. Bảng tách riêng khỏi dữ liệu nông trại, có RLS chỉ chủ sở hữu mới đọc và ghi được, và chỉ lưu bản đã mã hóa.</p>
+          </div>
+          <button class="icon-btn" type="button" data-close="sqlOverlay" aria-label="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <pre class="sql-box mono" id="sqlText">create table if not exists public.password_vaults (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  encrypted_blob text not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.password_vaults enable row level security;
+
+drop policy if exists "vault_select_own" on public.password_vaults;
+create policy "vault_select_own" on public.password_vaults
+  for select using (auth.uid() = user_id);
+
+drop policy if exists "vault_insert_own" on public.password_vaults;
+create policy "vault_insert_own" on public.password_vaults
+  for insert with check (auth.uid() = user_id);
+
+drop policy if exists "vault_update_own" on public.password_vaults;
+create policy "vault_update_own" on public.password_vaults
+  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "vault_delete_own" on public.password_vaults;
+create policy "vault_delete_own" on public.password_vaults
+  for delete using (auth.uid() = user_id);
+
+grant select, insert, update, delete on public.password_vaults to authenticated;
+revoke all on public.password_vaults from anon;</pre>
+        <div class="sheet-actions">
+          <button type="button" class="btn" data-close="sqlOverlay">Đóng</button>
+          <button type="button" class="btn primary" id="copySqlBtn">Sao chép SQL</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+    (function () {
+      "use strict";
+
+      var LS_KEY = "ket-mat-khau.vault.v1";
+      var MAGIC = "KET-MAT-KHAU-V1";
+      var SUPABASE_URL_DEFAULT = "https://vciobavhtakuytzmtmwi.supabase.co";
+      var LS_CLOUD_CFG = "ket-mat-khau.cloud.cfg.v1";
+      var LS_CLOUD_SESSION = "ket-mat-khau.cloud.session.v1";
+      var VAULT_TABLE = "password_vaults";
+      var PBKDF2_ITER = 310000;
+      var AUTO_LOCK_MS = 5 * 60 * 1000;
+      var CLIP_CLEAR_MS = 30 * 1000;
+      var LS_NOTES = "tachi-notes.notes.v1";
+      var LS_CODE = "tachi-notes.unlock-code.v1";
+      var NOTES_TABLE = "app_notes";
+      var NOTE_CATS = ["Cá nhân", "Công việc", "Ý tưởng", "Danh sách", "Khác"];
+      function noteUid() {
+        if (crypto.randomUUID) return crypto.randomUUID();
+        var a = crypto.getRandomValues(new Uint8Array(16));
+        a[6] = (a[6] & 0x0f) | 0x40;
+        a[8] = (a[8] & 0x3f) | 0x80;
+        var h = Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+        return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+      }
+      function secretCode() {
+        try {
+          var c = localStorage.getItem(LS_CODE);
+          if (c && c.trim()) return c.trim();
+        } catch (e) {}
+        return "tachi8686";
+      }
+
+      var CATEGORIES = [
+        { id: "ngan-hang", label: "Ngân hàng", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 9.5V20M9.5 9.5V20M14.5 9.5V20M19.5 9.5V20M3 20h18"/></svg>' },
+        { id: "vi-dien-tu", label: "Ví điện tử", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M4 5v13a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg>' },
+        { id: "email", label: "Email", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7.5 8 6 8-6"/></svg>' },
+        { id: "mang-xa-hoi", label: "Mạng xã hội", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8c-1.2 0-2.4-.3-3.4-.7L4 20l.8-3.4A8 8 0 1 1 21 12z"/></svg>' },
+        { id: "mua-sam", label: "Mua sắm", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>' },
+        { id: "cong-viec", label: "Công việc", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13.5h18"/></svg>' },
+        { id: "khac", label: "Khác", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.6 21 12l-9 9-8.4-8.4A2 2 0 0 1 3 11.2V5a2 2 0 0 1 2-2h6.2a2 2 0 0 1 1.4.6z"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg>' }
+      ];
+      function catById(id) {
+        for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i];
+        return CATEGORIES[CATEGORIES.length - 1];
+      }
+
+      var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+      var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.9 5.9A9.4 9.4 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17.6 17.6 0 0 1-2.7 3.4M6 8A16.9 16.9 0 0 0 2.5 12S6 18.5 12 18.5c1.2 0 2.3-.3 3.3-.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+      var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      var EDIT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4z"/></svg>';
+      var TRASH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"/></svg>';
+      var PIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 7 3 3v2H7v-2l3-3z"/><path d="M12 16v5"/></svg>';
+
+      /* ---------- state ---------- */
+      var state = {
+        key: null,          // CryptoKey, memory only
+        salt: null,         // Uint8Array
+        notes: null,        // decrypted array, memory only
+        filter: "all",
+        search: "",
+        shownPw: {},        // noteId -> true while password visible
+        hideTimers: {},
+        localUpdatedAt: 0   // ms epoch of the encrypted blob stored locally
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function uid() {
+        var a = new Uint8Array(12);
+        crypto.getRandomValues(a);
+        return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      }
+      function fmtDate(ts) {
+        var d = new Date(ts);
+        function p(n) { return ("0" + n).slice(-2); }
+        return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+      }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3200);
+      }
+
+      /* ---------- base64 helpers ---------- */
+      function b64encode(bytes) {
+        var bin = "";
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+      function b64decode(str) {
+        var bin = atob(str);
+        var out = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      /* ---------- crypto core ---------- */
+      function deriveKey(password, saltBytes) {
+        var enc = new TextEncoder();
+        return crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+          return crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt: saltBytes, iterations: PBKDF2_ITER, hash: "SHA-256" },
+            base,
+            { name: "AES-GCM", length: 256 },
+            false,
+            ["encrypt", "decrypt"]
+          );
+        });
+      }
+      function encryptWith(key, saltBytes, plainObj) {
+        var iv = crypto.getRandomValues(new Uint8Array(12));
+        var enc = new TextEncoder();
+        return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, enc.encode(JSON.stringify(plainObj))).then(function (ct) {
+          return {
+            v: 1,
+            app: "ket-mat-khau",
+            kdf: "PBKDF2-SHA256",
+            iter: PBKDF2_ITER,
+            salt: b64encode(saltBytes),
+            iv: b64encode(iv),
+            data: b64encode(new Uint8Array(ct))
+          };
+        });
+      }
+      function decryptWith(key, stored) {
+        var iv = b64decode(stored.iv);
+        var data = b64decode(stored.data);
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, data).then(function (pt) {
+          var obj = JSON.parse(new TextDecoder().decode(pt));
+          if (!obj || obj.magic !== MAGIC || !Array.isArray(obj.notes)) throw new Error("bad-payload");
+          return obj.notes;
+        });
+      }
+      function loadStored() {
+        try {
+          var raw = localStorage.getItem(LS_KEY);
+          if (!raw) return null;
+          var obj = JSON.parse(raw);
+          if (!obj || obj.app !== "ket-mat-khau" || !obj.salt || !obj.iv || !obj.data) return null;
+          return obj;
+        } catch (e) { return null; }
+      }
+      function persist() {
+        if (!state.key || !state.notes) return Promise.resolve();
+        return encryptWith(state.key, state.salt, { magic: MAGIC, notes: state.notes }).then(function (stored) {
+          stored.meta = { updatedAt: Date.now() };
+          state.localUpdatedAt = stored.meta.updatedAt;
+          localStorage.setItem(LS_KEY, JSON.stringify(stored));
+          Cloud.schedulePush();
+        });
+      }
+
+      /* ---------- password strength (0-4) ---------- */
+      function strengthScore(pw) {
+        if (!pw) return 0;
+        var score = 0;
+        if (pw.length >= 10) score++;
+        if (pw.length >= 14) score++;
+        var kinds = 0;
+        if (/[a-z]/.test(pw)) kinds++;
+        if (/[A-Z]/.test(pw)) kinds++;
+        if (/[0-9]/.test(pw)) kinds++;
+        if (/[^A-Za-z0-9]/.test(pw)) kinds++;
+        if (kinds >= 3) score++;
+        if (kinds === 4 && pw.length >= 12) score++;
+        if (pw.length < 8) score = Math.min(score, 1);
+        return Math.max(0, Math.min(4, score));
+      }
+      var STRENGTH_LABELS = ["Rất yếu", "Yếu", "Trung bình", "Mạnh", "Rất mạnh"];
+      function paintStrength(prefix, pw, labelId) {
+        var s = strengthScore(pw);
+        for (var i = 1; i <= 4; i++) {
+          var bar = $(prefix + i);
+          bar.className = "bar" + (pw && i <= s ? " on-" + s : "");
+        }
+        $(labelId).textContent = pw ? STRENGTH_LABELS[s] : "Độ mạnh";
+        return s;
+      }
+
+      /* ---------- eye toggles ---------- */
+      function initEyeButtons() {
+        var btns = document.querySelectorAll("[data-eye]");
+        Array.prototype.forEach.call(btns, function (btn) {
+          btn.innerHTML = EYE;
+          btn.addEventListener("click", function () {
+            var input = $(btn.getAttribute("data-eye"));
+            if (!input) return;
+            var show = input.type === "password";
+            input.type = show ? "text" : "password";
+            btn.innerHTML = show ? EYE_OFF : EYE;
+            input.focus();
+          });
+        });
+      }
+
+      /* ---------- auto lock ---------- */
+      var lastActivity = Date.now();
+      function bumpActivity() { lastActivity = Date.now(); }
+      ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+        document.addEventListener(ev, bumpActivity, { passive: true });
+      });
+      setInterval(function () {
+        if (state.key && Date.now() - lastActivity > AUTO_LOCK_MS) lockVault(true);
+      }, 15000);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) bumpActivityHidden = Date.now();
+        else if (state.key && bumpActivityHidden && Date.now() - bumpActivityHidden > AUTO_LOCK_MS) lockVault(true);
+      });
+      var bumpActivityHidden = 0;
+
+      /* ---------- lock / unlock ---------- */
+      function lockVault(auto) {
+        state.key = null;
+        state.salt = null;
+        state.notes = null;
+        state.shownPw = {};
+        for (var k in state.hideTimers) clearTimeout(state.hideTimers[k]);
+        state.hideTimers = {};
+        $("unlockPw").value = "";
+        $("unlockError").textContent = "";
+        $("appView").classList.add("hidden");
+        $("lockScreen").classList.add("hidden");
+        $("notesView").classList.remove("hidden");
+        if (auto) toast("Đã tự khóa két sau 5 phút không thao tác");
+      }
+      function enterApp() {
+        $("lockScreen").classList.add("hidden");
+        $("notesView").classList.add("hidden");
+        $("appView").classList.remove("hidden");
+        bumpActivity();
+        renderAll();
+      }
+      function showNotes() {
+        $("appView").classList.add("hidden");
+        $("lockScreen").classList.add("hidden");
+        $("notesView").classList.remove("hidden");
+      }
+      function openVaultGate() {
+        closeOverlay("settingsOverlay");
+        closeOverlay("noteEditorOverlay");
+        $("notesView").classList.add("hidden");
+        if (state.key) {
+          $("lockScreen").classList.add("hidden");
+          $("appView").classList.remove("hidden");
+          bumpActivity();
+          renderAll();
+          return;
+        }
+        $("appView").classList.add("hidden");
+        $("lockScreen").classList.remove("hidden");
+        if (loadStored()) {
+          $("setupView").classList.add("hidden");
+          $("unlockView").classList.remove("hidden");
+          $("specList").classList.add("hidden");
+          setTimeout(function () { $("unlockPw").focus(); }, 60);
+        } else {
+          $("setupView").classList.remove("hidden");
+          $("unlockView").classList.add("hidden");
+          $("specList").classList.remove("hidden");
+        }
+      }
+
+      $("setupForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var pw = $("setupPw").value;
+        var pw2 = $("setupPw2").value;
+        var err = $("setupError");
+        err.textContent = "";
+        if (pw.length < 10) { err.textContent = "Mật khẩu chính cần tối thiểu 10 ký tự."; return; }
+        if (strengthScore(pw) < 2) { err.textContent = "Mật khẩu chính còn yếu. Hãy dùng cụm từ dài hơn, trộn chữ hoa, chữ thường, số và ký tự đặc biệt."; return; }
+        if (pw !== pw2) { err.textContent = "Hai lần nhập mật khẩu chính chưa khớp nhau."; return; }
+        var btn = $("setupBtn");
+        btn.disabled = true;
+        btn.textContent = "Đang tạo két...";
+        var salt = crypto.getRandomValues(new Uint8Array(16));
+        deriveKey(pw, salt).then(function (key) {
+          state.key = key;
+          state.salt = salt;
+          state.notes = [];
+          return persist();
+        }).then(function () {
+          $("setupPw").value = "";
+          $("setupPw2").value = "";
+          btn.disabled = false;
+          btn.textContent = "Tạo két và bắt đầu";
+          enterApp();
+          toast("Đã tạo két. Hãy thêm mục đầu tiên của bạn.");
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "Tạo két và bắt đầu";
+          err.textContent = "Trình duyệt không hỗ trợ mã hóa Web Crypto. Hãy mở app bằng trình duyệt hiện đại qua kết nối https.";
+        });
+      });
+      $("setupPw").addEventListener("input", function () { paintStrength("sb", $("setupPw").value, "strengthLabel"); });
+
+      $("unlockForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var stored = loadStored();
+        var err = $("unlockError");
+        err.textContent = "";
+        if (!stored) { err.textContent = "Không tìm thấy két trên máy này."; return; }
+        var pw = $("unlockPw").value;
+        if (!pw) { err.textContent = "Hãy nhập mật khẩu chính."; return; }
+        var btn = $("unlockBtn");
+        btn.disabled = true;
+        btn.textContent = "Đang mở két...";
+        var salt = b64decode(stored.salt);
+        deriveKey(pw, salt).then(function (key) {
+          return decryptWith(key, stored).then(function (notes) { return { key: key, notes: notes }; });
+        }).then(function (res) {
+          state.key = res.key;
+          state.salt = salt;
+          state.notes = res.notes;
+          state.localUpdatedAt = stored.meta && stored.meta.updatedAt ? stored.meta.updatedAt : 0;
+          $("unlockPw").value = "";
+          btn.disabled = false;
+          btn.textContent = "Mở khóa";
+          enterApp();
+          Cloud.afterUnlock();
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "Mở khóa";
+          err.textContent = "Mật khẩu chính chưa đúng, hoặc file két đã bị hỏng.";
+        });
+      });
+
+      $("lockBtn").addEventListener("click", function () { lockVault(false); });
+
+      /* ---------- change master password ---------- */
+      $("changePwBtn").addEventListener("click", function () {
+        $("cpCurrent").value = ""; $("cpNew").value = ""; $("cpNew2").value = "";
+        $("changePwError").textContent = "";
+        openOverlay("changePwOverlay");
+      });
+      $("changePwForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var err = $("changePwError");
+        err.textContent = "";
+        var cur = $("cpCurrent").value, nw = $("cpNew").value, nw2 = $("cpNew2").value;
+        if (nw.length < 10) { err.textContent = "Mật khẩu mới cần tối thiểu 10 ký tự."; return; }
+        if (strengthScore(nw) < 2) { err.textContent = "Mật khẩu mới còn yếu. Hãy dùng cụm từ dài hơn, trộn chữ hoa, chữ thường, số và ký tự đặc biệt."; return; }
+        if (nw !== nw2) { err.textContent = "Hai lần nhập mật khẩu mới chưa khớp nhau."; return; }
+        var stored = loadStored();
+        var oldSalt = b64decode(stored.salt);
+        deriveKey(cur, oldSalt).then(function (oldKey) {
+          return decryptWith(oldKey, stored);
+        }).then(function () {
+          var newSalt = crypto.getRandomValues(new Uint8Array(16));
+          return deriveKey(nw, newSalt).then(function (newKey) {
+            state.key = newKey;
+            state.salt = newSalt;
+            return persist();
+          });
+        }).then(function () {
+          closeOverlay("changePwOverlay");
+          toast("Đã đổi mật khẩu chính. File backup cũ vẫn mở bằng mật khẩu cũ.");
+        }).catch(function () {
+          err.textContent = "Mật khẩu hiện tại chưa đúng.";
+        });
+      });
+
+      /* ---------- backup export / import ---------- */
+      $("exportBtn").addEventListener("click", function () {
+        var stored = loadStored();
+        if (!stored) { toast("Chưa có dữ liệu két để xuất."); return; }
+        var out = JSON.parse(JSON.stringify(stored));
+        out.exportedAt = new Date().toISOString();
+        var blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        var d = new Date();
+        function p(n) { return ("0" + n).slice(-2); }
+        a.href = url;
+        a.download = "ket-mat-khau-backup-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + ".json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        toast("Đã xuất file backup đã mã hóa.");
+      });
+      $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+      $("importFile").addEventListener("change", function () {
+        var file = $("importFile").files[0];
+        $("importFile").value = "";
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var obj;
+          try { obj = JSON.parse(String(reader.result)); } catch (e) { obj = null; }
+          if (!obj || obj.app !== "ket-mat-khau" || !obj.salt || !obj.iv || !obj.data) {
+            toast("File này không phải file backup của két.");
+            return;
+          }
+          confirmDialog(
+            "Nhập file backup này?",
+            "Toàn bộ két hiện tại trên máy này sẽ bị thay bằng nội dung trong file backup. Sau khi nhập, két sẽ khóa lại và bạn mở bằng mật khẩu chính của file backup đó.",
+            function () {
+              delete obj.exportedAt;
+              obj.meta = { updatedAt: Date.now() };
+              localStorage.setItem(LS_KEY, JSON.stringify(obj));
+              lockVault(false);
+              toast("Đã nhập backup. Nhập mật khẩu chính của file backup để mở.");
+            }
+          );
+        };
+        reader.readAsText(file);
+      });
+
+      /* ---------- overlays ---------- */
+      function openOverlay(id) { $(id).classList.add("open"); }
+      function closeOverlay(id) { $(id).classList.remove("open"); }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (el) {
+        el.addEventListener("click", function () { closeOverlay(el.getAttribute("data-close")); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function (ov) {
+        ov.addEventListener("click", function (e) { if (e.target === ov) ov.classList.remove("open"); });
+      });
+
+      var confirmCb = null;
+      function confirmDialog(title, text, cb) {
+        $("confirmTitle").textContent = title;
+        $("confirmText").textContent = text;
+        $("confirmYes").textContent = "Đồng ý";
+        confirmCb = cb;
+        openOverlay("confirmOverlay");
+      }
+      $("confirmYes").addEventListener("click", function () {
+        closeOverlay("confirmOverlay");
+        if (confirmCb) { var cb = confirmCb; confirmCb = null; cb(); }
+      });
+
+      /* ---------- clipboard ---------- */
+      var clipTimer = null;
+      function copyText(text, msg) {
+        function done() {
+          toast(msg || "Đã sao chép. Clipboard tự xóa sau 30 giây.");
+          clearTimeout(clipTimer);
+          clipTimer = setTimeout(function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText("").catch(function () {});
+            }
+          }, CLIP_CLEAR_MS);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      /* ---------- rendering ---------- */
+      function visibleNotes() {
+        var q = state.search.trim().toLowerCase();
+        var list = state.notes.filter(function (n) {
+          if (state.filter !== "all" && n.category !== state.filter) return false;
+          if (!q) return true;
+          var hay = (n.title + " " + (n.username || "") + " " + (n.url || "") + " " + catById(n.category).label).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+        list.sort(function (a, b) {
+          if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+          return b.updatedAt - a.updatedAt;
+        });
+        return list;
+      }
+
+      function renderChips() {
+        var row = $("chipRow");
+        var html = "";
+        var defs = [{ id: "all", label: "Tất cả" }].concat(CATEGORIES);
+        defs.forEach(function (c) {
+          var count = c.id === "all" ? state.notes.length : state.notes.filter(function (n) { return n.category === c.id; }).length;
+          if (c.id !== "all" && count === 0 && state.filter !== c.id) return;
+          html += '<button type="button" class="chip' + (state.filter === c.id ? " active" : "") + '" data-filter="' + c.id + '">' + esc(c.label) + '<span class="count">' + count + "</span></button>";
+        });
+        row.innerHTML = html;
+        Array.prototype.forEach.call(row.querySelectorAll("[data-filter]"), function (btn) {
+          btn.addEventListener("click", function () {
+            state.filter = btn.getAttribute("data-filter");
+            renderAll();
+          });
+        });
+      }
+
+      function renderList() {
+        var area = $("listArea");
+        var list = visibleNotes();
+        $("vaultMeta").textContent = state.notes.length + " mục trong két · mọi thay đổi được mã hóa ngay khi lưu";
+        if (state.notes.length === 0) {
+          area.innerHTML =
+            '<div class="empty">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>' +
+            "<h2>Két đang trống</h2>" +
+            "<p>Thêm mục đầu tiên: mật khẩu ngân hàng, email, ví điện tử...<br />Mọi thứ đều được mã hóa trước khi lưu.</p>" +
+            '<button type="button" class="btn primary" id="emptyAdd">Thêm mục đầu tiên</button>' +
+            "</div>";
+          $("emptyAdd").addEventListener("click", function () { openEditor(null); });
+          return;
+        }
+        if (list.length === 0) {
+          area.innerHTML =
+            '<div class="empty"><h2>Không thấy mục nào khớp</h2><p>Thử đổi từ khóa tìm kiếm hoặc chọn nhóm khác.</p></div>';
+          return;
+        }
+        var html = '<div class="grid">';
+        list.forEach(function (n) {
+          var cat = catById(n.category);
+          var shown = !!state.shownPw[n.id];
+          html += '<article class="card' + (n.pinned ? " pinned" : "") + '">';
+          html += '<div class="card-top"><div class="cat-icon">' + cat.icon + "</div>";
+          html += '<div style="min-width:0;"><div class="card-title">' + esc(n.title) + "</div>";
+          html += '<div class="card-cat">' + esc(cat.label) + (n.pinned ? ' · <span class="pin-flag">' + PIN_ICON + " Đã ghim</span>" : "") + "</div></div>";
+          html += '<div class="card-actions">' +
+            '<button type="button" class="icon-btn" data-act="edit" data-id="' + n.id + '" aria-label="Sửa mục này">' + EDIT_ICON + "</button>" +
+            '<button type="button" class="icon-btn" data-act="del" data-id="' + n.id + '" aria-label="Xóa mục này">' + TRASH_ICON + "</button>" +
+            "</div></div>";
+          if (n.username) {
+            html += '<div class="kv"><span class="k">Tài khoản</span><span class="v">' + esc(n.username) + "</span>" +
+              '<button type="button" class="icon-btn" data-act="copyuser" data-id="' + n.id + '" aria-label="Sao chép tài khoản" style="width:34px;height:34px;min-height:34px;">' + COPY_ICON + "</button></div>";
+          }
+          html += '<div class="pw-row"><span class="pw-value mono">' + (shown ? esc(n.password) : "••••••••••••") + "</span>" +
+            '<button type="button" class="icon-btn" data-act="toggle" data-id="' + n.id + '" aria-label="Hiện hoặc ẩn mật khẩu">' + (shown ? EYE_OFF : EYE) + "</button>" +
+            '<button type="button" class="icon-btn" data-act="copy" data-id="' + n.id + '" aria-label="Sao chép mật khẩu">' + COPY_ICON + "</button></div>";
+          if (n.url) html += '<div class="kv"><span class="k">Trang web</span><span class="v">' + esc(n.url) + "</span></div>";
+          if (n.note) html += '<div class="card-note">' + esc(n.note) + "</div>";
+          html += '<div class="card-meta">Cập nhật ' + fmtDate(n.updatedAt) + "</div>";
+          html += "</article>";
+        });
+        html += "</div>";
+        area.innerHTML = html;
+        Array.prototype.forEach.call(area.querySelectorAll("[data-act]"), function (btn) {
+          btn.addEventListener("click", function () { handleCardAction(btn.getAttribute("data-act"), btn.getAttribute("data-id")); });
+        });
+      }
+
+      function findNote(id) {
+        for (var i = 0; i < state.notes.length; i++) if (state.notes[i].id === id) return state.notes[i];
+        return null;
+      }
+
+      function handleCardAction(act, id) {
+        var n = findNote(id);
+        if (!n) return;
+        if (act === "copy") copyText(n.password);
+        else if (act === "copyuser") copyText(n.username, "Đã sao chép tài khoản. Clipboard tự xóa sau 30 giây.");
+        else if (act === "edit") openEditor(n);
+        else if (act === "del") {
+          confirmDialog("Xóa mục này?", "Mục \"" + n.title + "\" sẽ bị xóa khỏi két ngay lập tức và không khôi phục được (trừ khi bạn còn file backup cũ).", function () {
+            state.notes = state.notes.filter(function (x) { return x.id !== id; });
+            delete state.shownPw[id];
+            persist().then(function () { renderAll(); toast("Đã xóa mục."); });
+          });
+        } else if (act === "toggle") {
+          if (state.shownPw[id]) {
+            delete state.shownPw[id];
+            clearTimeout(state.hideTimers[id]);
+          } else {
+            state.shownPw[id] = true;
+            clearTimeout(state.hideTimers[id]);
+            state.hideTimers[id] = setTimeout(function () {
+              delete state.shownPw[id];
+              if (state.key) renderList();
+            }, 15000);
+          }
+          renderList();
+        }
+      }
+
+      function renderAll() { renderChips(); renderList(); }
+
+      $("searchInput").addEventListener("input", function () {
+        state.search = $("searchInput").value;
+        renderList();
+      });
+
+      /* ---------- editor ---------- */
+      var catSelect = $("fCategory");
+      catSelect.innerHTML = CATEGORIES.map(function (c) {
+        return '<option value="' + c.id + '">' + esc(c.label) + "</option>";
+      }).join("");
+
+      function openEditor(note) {
+        $("editorError").textContent = "";
+        $("genOut").textContent = "Bấm Tạo mật khẩu ngẫu nhiên để sinh mật khẩu mạnh.";
+        $("genUse").classList.add("hidden");
+        if (note) {
+          $("editorTitle").textContent = "Sửa mục";
+          $("fId").value = note.id;
+          $("fTitle").value = note.title;
+          $("fCategory").value = note.category;
+          $("fUsername").value = note.username || "";
+          $("fPassword").value = note.password;
+          $("fUrl").value = note.url || "";
+          $("fNote").value = note.note || "";
+          $("fPinned").setAttribute("aria-pressed", note.pinned ? "true" : "false");
+        } else {
+          $("editorTitle").textContent = "Thêm mục mới";
+          $("editorForm").reset();
+          $("fId").value = "";
+          $("fCategory").value = state.filter !== "all" ? state.filter : "ngan-hang";
+          $("fPinned").setAttribute("aria-pressed", "false");
+        }
+        $("fPassword").type = "password";
+        paintStrength("pb", $("fPassword").value, "pwStrengthLabel");
+        openOverlay("editorOverlay");
+        setTimeout(function () { $("fTitle").focus(); }, 60);
+      }
+      $("addBtn").addEventListener("click", function () { openEditor(null); });
+      $("fPinned").addEventListener("click", function () {
+        var on = $("fPinned").getAttribute("aria-pressed") === "true";
+        $("fPinned").setAttribute("aria-pressed", on ? "false" : "true");
+      });
+      $("fPassword").addEventListener("input", function () { paintStrength("pb", $("fPassword").value, "pwStrengthLabel"); });
+
+      $("editorForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var err = $("editorError");
+        err.textContent = "";
+        var title = $("fTitle").value.trim();
+        var password = $("fPassword").value;
+        if (!title) { err.textContent = "Hãy nhập tên mục."; return; }
+        if (!password) { err.textContent = "Hãy nhập mật khẩu của mục này."; return; }
+        var id = $("fId").value;
+        var now = Date.now();
+        var data = {
+          title: title,
+          category: $("fCategory").value,
+          username: $("fUsername").value.trim(),
+          password: password,
+          url: $("fUrl").value.trim(),
+          note: $("fNote").value.trim(),
+          pinned: $("fPinned").getAttribute("aria-pressed") === "true",
+          updatedAt: now
+        };
+        if (id) {
+          var n = findNote(id);
+          if (n) { for (var k in data) n[k] = data[k]; }
+        } else {
+          data.id = uid();
+          data.createdAt = now;
+          state.notes.push(data);
+        }
+        persist().then(function () {
+          closeOverlay("editorOverlay");
+          renderAll();
+          toast("Đã lưu và mã hóa mục này.");
+        });
+      });
+
+      /* ---------- password generator ---------- */
+      var genCandidate = "";
+      $("genLen").addEventListener("input", function () { $("genLenVal").textContent = $("genLen").value; });
+      $("genSymbols").addEventListener("click", function () {
+        var on = $("genSymbols").getAttribute("aria-pressed") === "true";
+        $("genSymbols").setAttribute("aria-pressed", on ? "false" : "true");
+      });
+      function generatePassword() {
+        var len = parseInt($("genLen").value, 10) || 18;
+        var chars = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789";
+        if ($("genSymbols").getAttribute("aria-pressed") === "true") chars += "!@#$%^&*()-_=+[]{}";
+        var arr = new Uint32Array(len);
+        crypto.getRandomValues(arr);
+        var out = "";
+        for (var i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+        return out;
+      }
+      $("genBtn").addEventListener("click", function () {
+        genCandidate = generatePassword();
+        $("genOut").textContent = genCandidate;
+        $("genUse").classList.remove("hidden");
+      });
+      $("genUse").addEventListener("click", function () {
+        if (!genCandidate) return;
+        $("fPassword").value = genCandidate;
+        $("fPassword").type = "text";
+        paintStrength("pb", genCandidate, "pwStrengthLabel");
+        toast("Đã điền mật khẩu ngẫu nhiên vào ô mật khẩu.");
+      });
+
+      /* ---------- Supabase cloud sync (project tachi-farm) ---------- */
+      var Cloud = (function () {
+        var cfg = loadCfg();
+        var session = loadSession();
+        var pushTimer = null;
+        var lastMsg = "";
+        var lastOk = false;
+        var pendingRemote = null;
+
+        function loadCfg() {
+          try {
+            var o = JSON.parse(localStorage.getItem(LS_CLOUD_CFG) || "null");
+            if (o && o.url && o.anonKey) return { url: String(o.url).replace(/\/$/, ""), anonKey: String(o.anonKey) };
+          } catch (e) {}
+          return { url: SUPABASE_URL_DEFAULT, anonKey: "" };
+        }
+        function loadSession() {
+          try {
+            var o = JSON.parse(localStorage.getItem(LS_CLOUD_SESSION) || "null");
+            if (o && o.access_token && o.refresh_token && o.user && o.user.id) return o;
+          } catch (e) {}
+          return null;
+        }
+        function saveSession(s) {
+          session = s;
+          if (s) localStorage.setItem(LS_CLOUD_SESSION, JSON.stringify(s));
+          else localStorage.removeItem(LS_CLOUD_SESSION);
+          paintStatus();
+        }
+        function ready() { return !!(cfg.url && cfg.anonKey); }
+        function signedIn() { return !!session; }
+
+        function req(path, method, body, token, extraHeaders) {
+          var headers = { apikey: cfg.anonKey, "Content-Type": "application/json" };
+          if (token) headers.Authorization = "Bearer " + token;
+          if (extraHeaders) for (var k in extraHeaders) headers[k] = extraHeaders[k];
+          return fetch(cfg.url + path, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined }).then(function (res) {
+            return res.text().then(function (txt) {
+              var data = null;
+              try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+              if (!res.ok) {
+                var msg = (data && (data.message || data.msg || data.error_description || data.error)) || ("HTTP " + res.status);
+                var err = new Error(msg);
+                err.status = res.status;
+                throw err;
+              }
+              return data;
+            });
+          });
+        }
+        function friendlyErr(e) {
+          var m = (e && e.message) || "Lỗi không rõ";
+          if (/invalid login credentials/i.test(m)) return "Email hoặc mã đăng nhập chưa đúng.";
+          if (/email not confirmed/i.test(m)) return "Email chưa được xác nhận. Hãy bấm link xác nhận trong hộp thư, hoặc tắt xác nhận email trong trang quản trị máy chủ (Authentication, Providers, Email).";
+          if (/user already registered/i.test(m)) return "Email này đã có tài khoản. Hãy bấm Đăng nhập.";
+          if (/password should be at least/i.test(m)) return "Mã đăng nhập cần tối thiểu 6 ký tự.";
+          if (/does not exist/i.test(m) || (e && e.status === 404)) return "Chưa thấy bảng đồng bộ trên máy chủ. Hãy chạy SQL tạo bảng trong mục Cài đặt trước.";
+          if (/failed to fetch|networkerror/i.test(m)) return "Không nối được tới Supabase. Kiểm tra mạng rồi thử lại.";
+          return m;
+        }
+        function normalizeSession(d) {
+          return {
+            access_token: d.access_token,
+            refresh_token: d.refresh_token,
+            expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (d.expires_in || 3600)),
+            user: { id: d.user.id, email: d.user.email }
+          };
+        }
+        function ensureToken() {
+          if (!session) return Promise.reject(new Error("Chưa đăng nhập tài khoản mây."));
+          if (session.expires_at && session.expires_at * 1000 - Date.now() > 60000) return Promise.resolve(session);
+          return req("/auth/v1/token?grant_type=refresh_token", "POST", { refresh_token: session.refresh_token }, null).then(function (d) {
+            saveSession(normalizeSession(d));
+            return session;
+          });
+        }
+
+        function setMsg(msg, ok) { lastMsg = msg; lastOk = ok; paintStatus(); }
+        function paintStatus() {
+          var text, cls = "cloud-status";
+          if (!ready()) text = "Chưa cấu hình máy chủ. Mở mục Cấu hình máy chủ bên dưới, dán khóa kết nối rồi bấm Lưu cấu hình.";
+          else if (!session) text = "Chưa đăng nhập. Dữ liệu vẫn lưu bình thường trên máy này, chỉ là chưa đồng bộ.";
+          else {
+            text = "Đã đăng nhập: " + session.user.email + (lastMsg ? " · " + lastMsg : " · Sẵn sàng đồng bộ.");
+            if (lastOk) cls += " ok";
+          }
+          if (lastMsg && session) { /* keep text above */ }
+          else if (lastMsg && !session) { text = lastMsg; if (!lastOk) cls += " err"; }
+          var a = $("cloudStatusLock"), b = $("cloudStatusApp");
+          if (a) { a.textContent = text; a.className = cls; }
+          if (b) { b.textContent = text; b.className = cls; }
+          var signed = $("cloudSignedActions");
+          if (signed) signed.classList.toggle("hidden", !session);
+          var si = $("cloudSignInBtn"), su = $("cloudSignUpBtn");
+          if (si) si.classList.toggle("hidden", !!session);
+          if (su) su.classList.toggle("hidden", !!session);
+          var em = $("cloudEmail");
+          if (em && session) { em.value = session.user.email; }
+        }
+
+        function signIn(email, pw) {
+          if (!ready()) return Promise.reject(new Error("Hãy dán anon key của project tachi-farm trong mục Cấu hình máy chủ trước."));
+          return req("/auth/v1/token?grant_type=password", "POST", { email: email, password: pw }, null).then(function (d) {
+            saveSession(normalizeSession(d));
+            return session;
+          });
+        }
+        function signUp(email, pw) {
+          if (!ready()) return Promise.reject(new Error("Hãy dán anon key của project tachi-farm trong mục Cấu hình máy chủ trước."));
+          return req("/auth/v1/signup", "POST", { email: email, password: pw }, null).then(function (d) {
+            if (d && d.access_token && d.user) { saveSession(normalizeSession(d)); return { confirmed: true }; }
+            return { confirmed: false };
+          });
+        }
+        function signOut() {
+          saveSession(null);
+          lastMsg = "";
+          toast("Đã đăng xuất trên máy này. Dữ liệu trên máy vẫn còn nguyên.");
+        }
+
+        function fetchRemote() {
+          return ensureToken().then(function (s) {
+            return req("/rest/v1/" + VAULT_TABLE + "?select=encrypted_blob,updated_at&user_id=eq." + s.user.id, "GET", null, s.access_token).then(function (rows) {
+              if (!rows || !rows.length) return null;
+              var blob = null;
+              try { blob = JSON.parse(rows[0].encrypted_blob); } catch (e) {}
+              if (!blob || blob.app !== "ket-mat-khau" || !blob.salt || !blob.data) return null;
+              var ts = blob.meta && blob.meta.updatedAt ? blob.meta.updatedAt : (Date.parse(rows[0].updated_at) || 0);
+              return { blob: blob, updatedAt: ts };
+            });
+          });
+        }
+        function pushNow() {
+          if (!session) return Promise.resolve(false);
+          var stored = loadStored();
+          if (!stored) return Promise.resolve(false);
+          return ensureToken().then(function (s) {
+            var row = {
+              user_id: s.user.id,
+              encrypted_blob: JSON.stringify(stored),
+              updated_at: new Date(stored.meta && stored.meta.updatedAt ? stored.meta.updatedAt : Date.now()).toISOString()
+            };
+            return req("/rest/v1/" + VAULT_TABLE, "POST", row, s.access_token, { Prefer: "resolution=merge-duplicates,return=minimal" }).then(function () {
+              setMsg("Đã đồng bộ lúc " + fmtDate(Date.now()) + ".", true);
+              return true;
+            });
+          });
+        }
+        function schedulePush() {
+          if (!session || !ready()) return;
+          clearTimeout(pushTimer);
+          pushTimer = setTimeout(function () {
+            pushNow().catch(function (e) { setMsg("Đồng bộ lên mây lỗi: " + friendlyErr(e), false); });
+          }, 1200);
+        }
+        function applyRemote(remote) {
+          localStorage.setItem(LS_KEY, JSON.stringify(remote.blob));
+          pendingRemote = null;
+          $("syncBanner").classList.add("hidden");
+          if (state.key) lockVault(false);
+          else {
+            $("setupView").classList.add("hidden");
+            $("unlockView").classList.remove("hidden");
+            $("specList").classList.add("hidden");
+          }
+          toast("Đã tải két từ đám mây về máy này. Nhập mật khẩu chính để mở.");
+        }
+        function afterUnlock() {
+          if (!session || !ready()) return;
+          fetchRemote().then(function (remote) {
+            if (!remote) { schedulePush(); return; }
+            if (remote.updatedAt > state.localUpdatedAt + 1000) {
+              pendingRemote = remote;
+              $("syncBannerText").textContent = "Bản trên đám mây mới hơn (cập nhật " + fmtDate(remote.updatedAt) + "). Tải về sẽ thay két trên máy này và khóa két lại để mở bằng bản mới.";
+              $("syncBanner").classList.remove("hidden");
+            } else if (state.localUpdatedAt > remote.updatedAt + 1000) {
+              schedulePush();
+            } else {
+              setMsg("Đã đồng bộ với đám mây.", true);
+            }
+          }).catch(function (e) { setMsg("Kiểm tra đám mây lỗi: " + friendlyErr(e), false); });
+        }
+        function fetchNotesRemote() {
+          return ensureToken().then(function (s) {
+            return req("/rest/v1/" + NOTES_TABLE + "?select=id,title,content,category,pinned,updated_at&user_id=eq." + s.user.id + "&order=updated_at.desc", "GET", null, s.access_token).then(function (rows) {
+              rows = rows || [];
+              return rows.map(function (r) {
+                var ts = Date.parse(r.updated_at) || Date.now();
+                return { id: r.id, title: r.title || "", body: r.content || "", category: r.category || "Khác", pinned: !!r.pinned, createdAt: ts, updatedAt: ts };
+              });
+            });
+          });
+        }
+        function upsertNoteRemote(n) {
+          return ensureToken().then(function (s) {
+            var row = {
+              id: n.id,
+              user_id: s.user.id,
+              title: n.title || "",
+              content: n.body || "",
+              category: n.category || "Khác",
+              pinned: !!n.pinned,
+              updated_at: new Date(n.updatedAt || Date.now()).toISOString()
+            };
+            return req("/rest/v1/" + NOTES_TABLE, "POST", row, s.access_token, { Prefer: "resolution=merge-duplicates,return=minimal" });
+          });
+        }
+        function deleteNoteRemote(id) {
+          return ensureToken().then(function (s) {
+            return req("/rest/v1/" + NOTES_TABLE + "?id=eq." + encodeURIComponent(id) + "&user_id=eq." + s.user.id, "DELETE", null, s.access_token, { Prefer: "return=minimal" });
+          });
+        }
+        function syncNow() {
+          if (!session) { toast("Chưa đăng nhập. Mở Cài đặt ở trang Ghi chú để đăng nhập."); return; }
+          fetchRemote().then(function (remote) {
+            if (!remote) return pushNow().then(function () { toast("Đã đẩy dữ liệu lên máy chủ."); });
+            if (remote.updatedAt > state.localUpdatedAt + 1000) {
+              pendingRemote = remote;
+              $("syncBannerText").textContent = "Bản trên đám mây mới hơn (cập nhật " + fmtDate(remote.updatedAt) + "). Tải về sẽ thay két trên máy này và khóa két lại để mở bằng bản mới.";
+              $("syncBanner").classList.remove("hidden");
+              toast("Bản trên mây mới hơn, hãy chọn Tải bản trên mây về.");
+            } else if (state.localUpdatedAt > remote.updatedAt + 1000) {
+              return pushNow().then(function () { toast("Đã đẩy bản mới nhất lên máy chủ."); });
+            } else toast("Dữ liệu trên máy và trên máy chủ đã giống nhau.");
+          }).catch(function (e) { toast("Đồng bộ lỗi: " + friendlyErr(e)); });
+        }
+
+        return {
+          cfg: function () { return cfg; },
+          saveCfg: function (url, key) {
+            cfg = { url: String(url || "").trim().replace(/\/$/, "") || SUPABASE_URL_DEFAULT, anonKey: String(key || "").trim() };
+            localStorage.setItem(LS_CLOUD_CFG, JSON.stringify(cfg));
+            paintStatus();
+          },
+          ready: ready,
+          signedIn: signedIn,
+          signIn: signIn,
+          signUp: signUp,
+          signOut: signOut,
+          fetchRemote: fetchRemote,
+          fetchNotesRemote: fetchNotesRemote,
+          upsertNoteRemote: upsertNoteRemote,
+          deleteNoteRemote: deleteNoteRemote,
+          pushNow: pushNow,
+          schedulePush: schedulePush,
+          applyRemote: applyRemote,
+          afterUnlock: afterUnlock,
+          syncNow: syncNow,
+          friendlyErr: friendlyErr,
+          paintStatus: paintStatus,
+          getPending: function () { return pendingRemote; }
+        };
+      })();
+
+      /* ---------- plain notes (outer layer) ---------- */
+      var Notes = (function () {
+        var items = [];
+        var updatedAt = 0;
+        var filter = "all";
+        var search = "";
+        var pushTimer = null;
+
+        function loadLocal() {
+          try {
+            var o = JSON.parse(localStorage.getItem(LS_NOTES) || "null");
+            if (o && Array.isArray(o.items)) { items = o.items; updatedAt = o.updatedAt || 0; return; }
+          } catch (e) {}
+          items = [];
+          updatedAt = 0;
+        }
+        function saveLocal() {
+          try { localStorage.setItem(LS_NOTES, JSON.stringify({ items: items, updatedAt: updatedAt })); } catch (e) {}
+        }
+        function setSync(text) {
+          var a = $("notesSyncStatus"), b = $("notesSyncHint");
+          if (a) a.textContent = text;
+          if (b) b.textContent = text;
+        }
+        function syncError(e) {
+          var m = (e && e.message) || "";
+          if ((e && e.status === 404) || /does not exist/i.test(m)) {
+            setSync("Ghi chú đang lưu trên máy này. Để bật đồng bộ, hãy chạy SQL tạo bảng ghi chú trong mục Cài đặt.");
+          } else {
+            setSync("Chưa đồng bộ được ghi chú, vẫn lưu trên máy này: " + Cloud.friendlyErr(e));
+          }
+        }
+        var LS_SYNCED = "tachi-notes.synced-ids.v1";
+        function loadKnown() {
+          try { return JSON.parse(localStorage.getItem(LS_SYNCED) || "{}") || {}; } catch (e) { return {}; }
+        }
+        function saveKnown(map) {
+          try { localStorage.setItem(LS_SYNCED, JSON.stringify(map)); } catch (e) {}
+        }
+        function syncUpsert(n) {
+          if (!Cloud.signedIn() || !Cloud.ready()) { setSync("Ghi chú đang lưu trên máy này."); return; }
+          Cloud.upsertNoteRemote(n).then(function () {
+            var known = loadKnown();
+            known[n.id] = 1;
+            saveKnown(known);
+            setSync("Đã đồng bộ ghi chú lúc " + fmtDate(Date.now()) + ".");
+          }).catch(syncError);
+        }
+        function syncDelete(id) {
+          if (!Cloud.signedIn() || !Cloud.ready()) return;
+          Cloud.deleteNoteRemote(id).then(function () {
+            var known = loadKnown();
+            delete known[id];
+            saveKnown(known);
+            setSync("Đã đồng bộ ghi chú lúc " + fmtDate(Date.now()) + ".");
+          }).catch(syncError);
+        }
+        function touch() {
+          updatedAt = Date.now();
+          saveLocal();
+        }
+        function pullSync() {
+          if (!Cloud.signedIn() || !Cloud.ready()) { setSync("Ghi chú đang lưu trên máy này."); return; }
+          Cloud.fetchNotesRemote().then(function (remoteItems) {
+            var remoteMap = {};
+            remoteItems.forEach(function (r) { remoteMap[r.id] = r; });
+            var known = loadKnown();
+            var merged = [];
+            var seen = {};
+            items.forEach(function (n) {
+              if (remoteMap[n.id]) {
+                merged.push(remoteMap[n.id].updatedAt >= n.updatedAt ? remoteMap[n.id] : n);
+                seen[n.id] = 1;
+                if (n.updatedAt > remoteMap[n.id].updatedAt) syncUpsert(n);
+              } else if (known[n.id]) {
+                /* was synced before and is gone on the server: deleted on another device */
+              } else {
+                merged.push(n);
+                seen[n.id] = 1;
+                syncUpsert(n);
+              }
+            });
+            remoteItems.forEach(function (r) {
+              if (!seen[r.id]) { merged.push(r); seen[r.id] = 1; }
+            });
+            items = merged;
+            var newKnown = {};
+            items.forEach(function (n) { newKnown[n.id] = 1; });
+            saveKnown(newKnown);
+            saveLocal();
+            render();
+            setSync("Đã đồng bộ ghi chú với máy chủ.");
+          }).catch(syncError);
+        }
+
+        function visibleItems() {
+          var q = search.trim().toLowerCase();
+          var list = items.filter(function (n) {
+            if (filter !== "all" && n.category !== filter) return false;
+            if (!q) return true;
+            return ((n.title || "") + " " + (n.body || "") + " " + (n.category || "")).toLowerCase().indexOf(q) !== -1;
+          });
+          list.sort(function (a, b) {
+            if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+            return (b.updatedAt || 0) - (a.updatedAt || 0);
+          });
+          return list;
+        }
+        function renderChips() {
+          var row = $("noteChipRow");
+          var defs = [{ id: "all", label: "Tất cả" }].concat(NOTE_CATS.map(function (c) { return { id: c, label: c }; }));
+          var html = "";
+          defs.forEach(function (c) {
+            var count = c.id === "all" ? items.length : items.filter(function (n) { return n.category === c.id; }).length;
+            if (c.id !== "all" && count === 0 && filter !== c.id) return;
+            html += '<button type="button" class="chip' + (filter === c.id ? " active" : "") + '" data-nfilter="' + esc(c.id) + '">' + esc(c.label) + '<span class="count">' + count + "</span></button>";
+          });
+          row.innerHTML = html;
+          Array.prototype.forEach.call(row.querySelectorAll("[data-nfilter]"), function (btn) {
+            btn.addEventListener("click", function () { filter = btn.getAttribute("data-nfilter"); render(); });
+          });
+        }
+        function renderList() {
+          var area = $("notesListArea");
+          $("notesMeta").textContent = items.length + " ghi chú" + (Cloud.signedIn() ? " · đã đăng nhập đồng bộ" : "");
+          var list = visibleItems();
+          if (items.length === 0) {
+            area.innerHTML =
+              '<div class="empty">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>' +
+              "<h2>Chưa có ghi chú nào</h2>" +
+              "<p>Bấm nút Ghi chú mới để viết ghi chú đầu tiên của bạn.</p>" +
+              '<button type="button" class="btn primary" id="emptyNoteAdd">Ghi chú mới</button>' +
+              "</div>";
+            $("emptyNoteAdd").addEventListener("click", function () { openEditor(null); });
+            return;
+          }
+          if (list.length === 0) {
+            area.innerHTML = '<div class="empty"><h2>Không thấy ghi chú nào khớp</h2><p>Thử đổi từ khóa tìm kiếm hoặc chọn chủ đề khác.</p></div>';
+            return;
+          }
+          var html = '<div class="grid">';
+          list.forEach(function (n) {
+            html += '<article class="card note-card" data-nopen="' + n.id + '">';
+            html += '<div class="card-top"><div style="min-width:0;"><div class="card-title">' + esc(n.title || "Ghi chú không tiêu đề") + "</div></div>";
+            if (n.pinned) html += '<span class="pin-flag" title="Đã ghim">' + PIN_ICON + "</span>";
+            html += "</div>";
+            if (n.body) html += '<div class="note-preview">' + esc(n.body) + "</div>";
+            html += '<div class="card-meta" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="note-cat">' + esc(n.category || "Khác") + '</span><span>' + fmtDate(n.updatedAt) + "</span></div>";
+            html += "</article>";
+          });
+          html += "</div>";
+          area.innerHTML = html;
+          Array.prototype.forEach.call(area.querySelectorAll("[data-nopen]"), function (el) {
+            el.addEventListener("click", function () {
+              var n = findItem(el.getAttribute("data-nopen"));
+              if (n) openEditor(n);
+            });
+          });
+        }
+        function render() { renderChips(); renderList(); }
+        function findItem(id) {
+          for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+          return null;
+        }
+
+        function openEditor(item) {
+          $("noteEditorError").textContent = "";
+          if (item) {
+            $("noteEditorTitle").textContent = "Sửa ghi chú";
+            $("nId").value = item.id;
+            $("nTitle").value = item.title || "";
+            $("nCategory").value = item.category || "Cá nhân";
+            $("nBody").value = item.body || "";
+            $("nPinned").setAttribute("aria-pressed", item.pinned ? "true" : "false");
+            $("nDeleteBtn").classList.remove("hidden");
+          } else {
+            $("noteEditorTitle").textContent = "Ghi chú mới";
+            $("noteEditorForm").reset();
+            $("nId").value = "";
+            $("nCategory").value = filter !== "all" ? filter : "Cá nhân";
+            $("nPinned").setAttribute("aria-pressed", "false");
+            $("nDeleteBtn").classList.add("hidden");
+          }
+          openOverlay("noteEditorOverlay");
+          setTimeout(function () { $("nTitle").focus(); }, 60);
+        }
+
+        function init() {
+          loadLocal();
+          $("nCategory").innerHTML = NOTE_CATS.map(function (c) {
+            return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
+          }).join("");
+
+          var card = $("cloudCardLock");
+          var slot = $("settingsCloudSlot");
+          if (card && slot) { card.style.marginTop = "0"; card.style.boxShadow = "none"; slot.appendChild(card); }
+
+          $("noteAddBtn").addEventListener("click", function () { openEditor(null); });
+          $("settingsBtn").addEventListener("click", function () { openOverlay("settingsOverlay"); });
+          $("backToNotesBtn").addEventListener("click", showNotes);
+          $("backToNotesBtn2").addEventListener("click", showNotes);
+
+          var searchInput = $("notesSearchInput");
+          searchInput.addEventListener("input", function () {
+            var v = searchInput.value;
+            if (v.trim() && v.trim() === secretCode()) {
+              searchInput.value = "";
+              search = "";
+              render();
+              openVaultGate();
+              return;
+            }
+            search = v;
+            renderList();
+          });
+          searchInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" && searchInput.value.trim() === secretCode()) {
+              e.preventDefault();
+              searchInput.value = "";
+              search = "";
+              render();
+              openVaultGate();
+            }
+          });
+
+          $("nPinned").addEventListener("click", function () {
+            var on = $("nPinned").getAttribute("aria-pressed") === "true";
+            $("nPinned").setAttribute("aria-pressed", on ? "false" : "true");
+          });
+          $("noteEditorForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var err = $("noteEditorError");
+            err.textContent = "";
+            var title = $("nTitle").value.trim();
+            var body = $("nBody").value.trim();
+            if (!title && !body) { err.textContent = "Hãy nhập tiêu đề hoặc nội dung ghi chú."; return; }
+            var id = $("nId").value;
+            var now = Date.now();
+            var saved = null;
+            if (id) {
+              var n = findItem(id);
+              if (n) {
+                n.title = title;
+                n.body = body;
+                n.category = $("nCategory").value;
+                n.pinned = $("nPinned").getAttribute("aria-pressed") === "true";
+                n.updatedAt = now;
+                saved = n;
+              }
+            } else {
+              saved = {
+                id: noteUid(),
+                title: title,
+                body: body,
+                category: $("nCategory").value,
+                pinned: $("nPinned").getAttribute("aria-pressed") === "true",
+                createdAt: now,
+                updatedAt: now
+              };
+              items.push(saved);
+            }
+            touch();
+            if (saved) syncUpsert(saved);
+            closeOverlay("noteEditorOverlay");
+            render();
+            toast("Đã lưu ghi chú.");
+          });
+          $("nDeleteBtn").addEventListener("click", function () {
+            var id = $("nId").value;
+            var n = findItem(id);
+            if (!n) return;
+            confirmDialog("Xóa ghi chú này?", "Ghi chú \"" + (n.title || "không tiêu đề") + "\" sẽ bị xóa và đồng bộ việc xóa này lên máy chủ.", function () {
+              items = items.filter(function (x) { return x.id !== id; });
+              touch();
+              syncDelete(id);
+              closeOverlay("noteEditorOverlay");
+              render();
+              toast("Đã xóa ghi chú.");
+            });
+          });
+
+          Array.prototype.forEach.call(document.querySelectorAll("[data-open-notes-sql]"), function (el) {
+            el.addEventListener("click", function () { openOverlay("notesSqlOverlay"); });
+          });
+          $("copyNotesSqlBtn").addEventListener("click", function () {
+            copyText($("notesSqlText").textContent, "Đã sao chép SQL tạo bảng ghi chú.");
+          });
+          $("saveCodeBtn").addEventListener("click", function () {
+            var v = $("unlockCodeInput").value.trim();
+            if (v.length < 4) { toast("Mã mở nhanh cần tối thiểu 4 ký tự."); return; }
+            try { localStorage.setItem(LS_CODE, v); } catch (e) {}
+            $("unlockCodeInput").value = "";
+            toast("Đã đổi mã mở nhanh trên máy này.");
+          });
+
+          render();
+          pullSync();
+        }
+
+        return { init: init, render: render, pullSync: pullSync };
+      })();
+
+      /* ---------- cloud UI wiring ---------- */
+      $("cloudUrl").value = Cloud.cfg().url;
+      $("cloudKey").value = Cloud.cfg().anonKey;
+      $("cloudSaveCfg").addEventListener("click", function () {
+        Cloud.saveCfg($("cloudUrl").value, $("cloudKey").value);
+        toast(Cloud.ready() ? "Đã lưu cấu hình máy chủ." : "Đã lưu, nhưng vẫn thiếu khóa kết nối.");
+      });
+      $("cloudAuthForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var err = $("cloudError");
+        err.textContent = "";
+        var email = $("cloudEmail").value.trim();
+        var pw = $("cloudPw").value;
+        if (!email || !pw) { err.textContent = "Hãy nhập email và mã đăng nhập."; return; }
+        var btn = $("cloudSignInBtn");
+        btn.disabled = true;
+        btn.textContent = "Đang đăng nhập...";
+        Cloud.signIn(email, pw).then(function () {
+          $("cloudPw").value = "";
+          btn.disabled = false;
+          btn.textContent = "Đăng nhập";
+          toast("Đã đăng nhập. Dữ liệu sẽ tự đồng bộ.");
+          Notes.pullSync(true);
+          if (state.key) Cloud.afterUnlock();
+        }).catch(function (ex) {
+          btn.disabled = false;
+          btn.textContent = "Đăng nhập";
+          err.textContent = Cloud.friendlyErr(ex);
+        });
+      });
+      $("cloudSignUpBtn").addEventListener("click", function () {
+        var err = $("cloudError");
+        err.textContent = "";
+        var email = $("cloudEmail").value.trim();
+        var pw = $("cloudPw").value;
+        if (!email || !pw) { err.textContent = "Hãy nhập email và mã đăng nhập trước khi đăng ký."; return; }
+        if (pw.length < 6) { err.textContent = "Mã đăng nhập cần tối thiểu 6 ký tự."; return; }
+        var btn = $("cloudSignUpBtn");
+        btn.disabled = true;
+        btn.textContent = "Đang đăng ký...";
+        Cloud.signUp(email, pw).then(function (res) {
+          btn.disabled = false;
+          btn.textContent = "Đăng ký mới";
+          if (res.confirmed) {
+            $("cloudPw").value = "";
+            toast("Đã tạo tài khoản và đăng nhập.");
+            Notes.pullSync(true);
+          } else {
+            err.textContent = "";
+            toast("Đã tạo tài khoản. Nếu máy chủ bật xác nhận email, hãy bấm link trong hộp thư rồi quay lại Đăng nhập.");
+          }
+        }).catch(function (ex) {
+          btn.disabled = false;
+          btn.textContent = "Đăng ký mới";
+          err.textContent = Cloud.friendlyErr(ex);
+        });
+      });
+      $("cloudSignOutBtn").addEventListener("click", function () { Cloud.signOut(); });
+      $("cloudSignOutBtn2").addEventListener("click", function () { Cloud.signOut(); });
+      $("cloudDownloadBtn").addEventListener("click", function () {
+        Cloud.fetchRemote().then(function (remote) {
+          if (!remote) { toast("Tài khoản này chưa có dữ liệu nào trên máy chủ."); return; }
+          if (loadStored()) {
+            confirmDialog("Tải dữ liệu từ máy chủ?", "Dữ liệu hiện tại trên máy này sẽ bị thay bằng bản trên máy chủ (cập nhật " + fmtDate(remote.updatedAt) + ").", function () { Cloud.applyRemote(remote); });
+          } else Cloud.applyRemote(remote);
+        }).catch(function (ex) { toast("Tải dữ liệu lỗi: " + Cloud.friendlyErr(ex)); });
+      });
+      $("cloudSyncNowBtn").addEventListener("click", function () { Cloud.syncNow(); });
+      $("cloudPushBtn").addEventListener("click", function () {
+        if (!Cloud.signedIn()) { toast("Chưa đăng nhập tài khoản mây."); return; }
+        confirmDialog("Đẩy bản máy này lên mây?", "Bản trên đám mây sẽ bị thay bằng két hiện tại trên máy này.", function () {
+          Cloud.pushNow().then(function () { toast("Đã đẩy két lên đám mây."); }).catch(function (ex) { toast("Đẩy lên mây lỗi: " + Cloud.friendlyErr(ex)); });
+        });
+      });
+      $("cloudPullBtn").addEventListener("click", function () {
+        if (!Cloud.signedIn()) { toast("Chưa đăng nhập tài khoản mây."); return; }
+        Cloud.fetchRemote().then(function (remote) {
+          if (!remote) { toast("Tài khoản mây này chưa có két nào trên đám mây."); return; }
+          confirmDialog("Tải bản trên mây về?", "Két hiện tại trên máy này sẽ bị thay bằng bản trên đám mây (cập nhật " + fmtDate(remote.updatedAt) + "), rồi két sẽ khóa lại.", function () { Cloud.applyRemote(remote); });
+        }).catch(function (ex) { toast("Tải két lỗi: " + Cloud.friendlyErr(ex)); });
+      });
+      $("syncBannerPull").addEventListener("click", function () {
+        var r = Cloud.getPending();
+        if (r) Cloud.applyRemote(r);
+      });
+      $("syncBannerDismiss").addEventListener("click", function () { $("syncBanner").classList.add("hidden"); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-open-sql]"), function (el) {
+        el.addEventListener("click", function () { openOverlay("sqlOverlay"); });
+      });
+      $("copySqlBtn").addEventListener("click", function () { copyText($("sqlText").textContent, "Đã sao chép SQL. Dán vào SQL Editor của project tachi-farm và bấm Run."); });
+      Cloud.paintStatus();
+
+      /* ---------- init ---------- */
+      initEyeButtons();
+      paintStrength("sb", "", "strengthLabel");
+      Notes.init();
+      if (loadStored()) {
+        $("setupView").classList.add("hidden");
+        $("unlockView").classList.remove("hidden");
+        $("specList").classList.add("hidden");
+        setTimeout(function () { $("unlockPw").focus(); }, 80);
+      }
+    })();
+    </script>
+  </body>
+</html>
